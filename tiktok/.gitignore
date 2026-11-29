@@ -1,0 +1,5 @@
+*.wav
+_still_*.png
+_s*.png
+__pycache__/
+tts/
