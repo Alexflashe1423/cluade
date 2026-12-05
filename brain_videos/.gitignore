@@ -1,0 +1,5 @@
+tts_models/
+.voice_cache/
+__pycache__/
+*.wav
+still.png
