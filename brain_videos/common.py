@@ -515,12 +515,12 @@ class AudioMix:
         sfx = self.bus["sfx"][:n]
         voice = self.bus["voice"][:n]
         # side-chain duck: smooth voice envelope -> music gain 1 .. 0.35
-        e = np.abs(voice)
-        k = int(SR * 0.12)
-        e = np.convolve(e, np.ones(k) / k, "same")
+        def smooth(x, k):  # fast moving average via cumulative sum
+            c = np.cumsum(np.concatenate([np.zeros(k), x, np.zeros(k)]))
+            return ((c[2 * k:] - c[:-2 * k]) / (2 * k))[:len(x)]
+        e = smooth(np.abs(voice), int(SR * 0.06))
         e = np.clip(e / (e.max() + 1e-9) * 6, 0, 1)
-        k2 = int(SR * 0.25)
-        e = np.convolve(e, np.ones(k2) / k2, "same")
+        e = smooth(e, int(SR * 0.12))
         duck = 1 - 0.62 * np.clip(e, 0, 1)
         x = music * duck * 0.8 + sfx * 0.9 + voice * 1.6
         peak = np.max(np.abs(x)) or 1.0
