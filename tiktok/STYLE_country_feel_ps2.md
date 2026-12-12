@@ -90,3 +90,13 @@ Structure: **day → golden hour → sunset**. Light gets warmer through the vid
 - Hillside towns need a gentle slope (0.25) and height caps near the camera. Otherwise the nearest roofs block the view.
 - Backlit sunset shots read best as silhouettes. Keep the sun disc small (size ≈ 0.005) and the bloom threshold ≥ 0.72, or the frame blows out.
 - Exclude city blocks around rooftop and street sets (`skip`) so nothing intersects the camera.
+
+### Detail pass (v2), what made the biggest difference
+- **Never leave ground flat grey.** Every surface gets a 256px procedural texture in a warm palette (`textures.js`): stone tiles with moss, asphalt with cracks and patches, gravel, ishidatami paving, mown grass, dirt, sand, rice paddies, roof tiles, wood, plaster walls with grime.
+- **Real soft shadow maps** (`lights(..., {c, s})` + `finalize(scene)`) ground everything. Keep the shadow box tight (14–60 m) around the action.
+- **Set dressing sells the country** (`props.js`): hip-roofed houses with balconies, laundry and AC units; shops with Japanese signs; vending machines; utility poles with sagging wire tangles; traffic mirrors; bicycles; stone lanterns; festival stalls; nobori banners; chōchin lantern strings; neon signs; a 止まれ road marking. Text is set in IPAGothic on canvas textures.
+- **People:** chunky PS2 proportions (thick capsule limbs, broad chest, head ×1.12) and outfit kits (`dress()`, `townsperson()`): yukata with obi, sailor uniform, happi coat, caps, backpacks, ponytails and buns.
+- **Distant mountains need baked haze**: lerp the vertex colours toward the sky colour, and push the mountain far away. Otherwise its huge base flank sits close to the camera and renders as a dark wall.
+- **The grade needs punch:** an S-curve contrast (≈1.12) after saturation 1.2.
+- **Gotcha:** `o.tallFrac || 0.15` turns an explicit 0 into 0.15. Use `??`.
+- **Honest ceiling:** Route B gets the structure, timing, palette and set dressing right. It cannot match AI-generated PS3-cutscene density (hundreds of unique detailed buildings, realistic people). Use Route A when credits are available.
