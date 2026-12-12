@@ -4,3 +4,6 @@ package-lock.json
 assets/
 v3/frames/
 out/*.mp4
+v4/frames/
+out/*.wav
+out/*.mid

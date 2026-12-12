@@ -137,7 +137,13 @@ def music():
 def main():
     import soundfile as sf
     out_dir = os.path.join(HERE, "out"); os.makedirs(out_dir, exist_ok=True)
-    wav = os.path.join(out_dir, "_music.wav"); sf.write(wav, music(), SR)
+    wav = os.path.join(out_dir, "_music.wav")
+    if os.environ.get("MUSIC_WAV"):          # pre-rendered soundfont track (music.py), trimmed to the video length
+        a, sr = sf.read(os.environ["MUSIC_WAV"]); n = int((N_FOOT + N_OUT) / FPS * sr); a = a[:n]
+        fade = int(0.4 * sr); a[-fade:] *= np.linspace(1, 0, fade)[:, None] if a.ndim == 2 else np.linspace(1, 0, fade)
+        sf.write(wav, a, sr)
+    else:
+        sf.write(wav, music(), SR)
     mp4 = os.path.join(out_dir, os.environ.get("OUT_NAME", "how_japan_must_feel_like.mp4"))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",

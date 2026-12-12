@@ -13,7 +13,7 @@ TEXTURES = ["japanese_stone_wall", "grey_roof_tiles", "clay_roof_tiles_02", "jap
             "asphalt_02", "gravel_floor", "leafy_grass", "sparse_grass", "coast_sand_01", "park_dirt", "white_plaster_rough_01",
             "concrete_floor_02", "grey_stone_path", "cobblestone_floor_04", "rock_wall_08", "forest_ground_04", "plastered_wall_02", "rice_field_placeholder"]
 HDRIS = {"day": "kloofendal_48d_partly_cloudy_puresky", "day2": "kloppenheim_06_puresky", "sunset": "belfast_sunset_puresky",
-         "dusk": "qwantani_dusk_2_puresky", "golden": "qwantani_late_afternoon_puresky"}
+         "dusk": "qwantani_dusk_2_puresky", "golden": "qwantani_late_afternoon_puresky", "sunset2": "qwantani_sunset_puresky", "dusk1": "qwantani_dusk_1_puresky", "sunset3": "rosendal_park_sunset_puresky", "evening": "evening_road_01_puresky"}
 MODELS = ["modular_electricity_poles", "exterior_aircon_unit", "potted_plant_01", "potted_plant_02", "pine_tree_01", "island_tree_01",
           "island_tree_02", "grass_medium_01", "coast_rocks_01", "baseball_bat", "football", "Lantern_01", "fire_hydrant", "planter_box_01",
           "metal_trash_can", "shrub_01", "shrub_02", "tree_small_02", "street_lamp_01", "utility_box_01", "wooden_lantern_01", "water_manhole_cover",

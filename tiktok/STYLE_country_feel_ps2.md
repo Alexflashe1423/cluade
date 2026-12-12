@@ -113,3 +113,22 @@ The user wants the scenery visible and pretty, not harsh PS2 crunch.
 - **Distance**: put Fuji ~9.5 km away with fog far ≈ 16 km. Closer than that, its huge base flank becomes a pale wall.
 - **Render**: `node v3/render.js stills|full` serves the project over http on port 8765, because ES modules and the importmap don't work from file://. Then run `FRAMES_DIR=v3/frames OUT_NAME=... python3 edit.py`.
 - **Known gaps**: one character mesh for everyone (needs more rigged characters for variety), and town density at a distance.
+
+## 10. Route D: v4 "one world" (current best, `tiktok/japan3d/v4/`)
+The user rejected borrowed rigs (glitchy retargeting) and disconnected per-shot sets.
+- **One map** (`world.js`): a 4 km heightfield H(x,z). It has a valley sloping to the sea, gaussian hills plus fbm, a carved river and a flat rice plain, with flattened zones for the set pieces.
+  - Terrain shader: a `splat` vertex attribute blends grass, forest floor, rock and town gravel. Tint the grass `(0.82, 1.0, 0.62)`; the raw Poly Haven leafy grass reads brown.
+  - Town: 10 merged house kits (plaster walls, hip tile roofs with ridge caps, aluminium windows with reflective glass, balconies with laundry, doors, AC units), instanced along a street grid. Walls and roofs get instance-colour tints.
+  - Trees: blob kits built with `mergeVertices` (otherwise icospheres shade faceted). Use cheap kits for the forests and smooth `hi` kits near cameras.
+- **Landmarks** (`landmarks.js`): glass curtain-wall downtown (procedural window grid, metalness 0.55, roughness 0.18), Tokyo Tower, a pagoda, the shrine with stalls, the lookout terrace, the baseball field, a red arch bridge, the floating torii, the viaduct, the bike-street dressing and the rooftop set.
+  - **Fuji**: base radius = 1150 × s × 1.55. Keep that well short of the distance to the town, or its pale flank covers the map. Set `fog: false`, and keep hills out of its sightline.
+- **Characters** (`people.js`): fully original. Lathe torso, capsule limbs, a sculpted head (eyes, brows, nose, mouth, ears, blush), hair cap + back + fringe styles, and outfits: casual/stripe, sailor, yukata with flower or asanoha pattern and obi, happi, baseball.
+  - Clips are keyframed in degrees with `QuaternionKeyframeTrack`s on named joints: idle, walk, run, drum, kite, wave, clap, cheer, swing, catchUp, crouch, sit, sitGround, bon-odori dance, photo, kick.
+- **Skies**:
+  - Day shots: HDRI, rotated with `scene.backgroundRotation` / `environmentRotation` (needs three r162+; we use 0.165).
+  - Sunset and dusk: three's physical `Sky`, with the sun-disk term patched from 19000 down to 60, an fbm cloud dome lit by the sun, and an env map from a no-disk sky copy.
+  - **Always run a NaN/clamp sanitize pass before UnrealBloom.** A sun specular on water overflows half-float, and bloom smears the NaN into a black frame.
+- **Music** (`music.py`): composed in MIDI with mido, rendered by FluidSynth with the FluidR3 GM soundfont (`apt-get install fluidsynth fluid-soundfont-gm`).
+  - City-pop × matsuri at 128 BPM in D yo-pentatonic: koto hook, shakuhachi answer, slap bass, e-piano 9th/7th chords, strings, shamisen fills, full kit, taiko + crash on every cut.
+  - Hard stop at 10.8 s, celesta/glock sting at 11.3 s.
+- **Build**: `node v4/render.js full` (~6 min), then `FRAMES_DIR=v4/frames OUT_NAME=... MUSIC_WAV=out/japan_theme.wav python3 edit.py`.

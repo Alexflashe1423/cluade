@@ -12,6 +12,6 @@
   "dependencies": {
     "gltfpack": "^0.21.0",
     "gsap": "^3.12.5",
-    "three": "^0.160.0"
+    "three": "^0.165.0"
   }
 }
