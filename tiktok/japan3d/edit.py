@@ -19,7 +19,8 @@ PIX = ImageFont.truetype(os.path.join(HERE, "fonts", "PixelifySans.ttf"), 40)
 BOLD = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 13)
 BOLD_BIG = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 24)
 
-shots = [sorted(glob.glob(os.path.join(HERE, "frames", f"s{i}", "f*.png"))) for i in range(7)]
+FRAMES = os.environ.get("FRAMES_DIR", os.path.join(HERE, "frames"))
+shots = [sorted(glob.glob(os.path.join(FRAMES, f"s{i}", "f*.png"))) for i in range(7)]
 frames = [p for s in shots for p in s]
 cuts = np.cumsum([len(s) for s in shots])            # frame index where each shot ends
 N_FOOT = len(frames); N_OUT = int(OUTRO * FPS)
@@ -137,7 +138,7 @@ def main():
     import soundfile as sf
     out_dir = os.path.join(HERE, "out"); os.makedirs(out_dir, exist_ok=True)
     wav = os.path.join(out_dir, "_music.wav"); sf.write(wav, music(), SR)
-    mp4 = os.path.join(out_dir, "how_japan_must_feel_like.mp4")
+    mp4 = os.path.join(out_dir, os.environ.get("OUT_NAME", "how_japan_must_feel_like.mp4"))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
                           "-af", "loudnorm=I=-13:TP=-1.0:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest",

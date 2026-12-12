@@ -100,3 +100,16 @@ Structure: **day → golden hour → sunset**. Light gets warmer through the vid
 - **The grade needs punch:** an S-curve contrast (≈1.12) after saturation 1.2.
 - **Gotcha:** `o.tallFrac || 0.15` turns an explicit 0 into 0.15. Use `??`.
 - **Honest ceiling:** Route B gets the structure, timing, palette and set dressing right. It cannot match AI-generated PS3-cutscene density (hundreds of unique detailed buildings, realistic people). Use Route A when credits are available.
+
+## 9. Route C: v3 "beautiful game cinematic" (current best, `tiktok/japan3d/v3/`)
+The user wants the scenery visible and pretty, not harsh PS2 crunch.
+- **Assets** (`japan3d/fetch_assets.py`, CC0 from Poly Haven; needs the `cluade` environment that allows `api.polyhaven.com` and `dl.polyhaven.org`). Send a User-Agent header or the API returns 403.
+  - Textures: japanese_stone_wall, grey_roof_tiles, japanese_cedar_planks, hinoki_planks, stone_pathway, asphalt_02, gravel_floor, grey_stone_path, leafy_grass, sparse_grass, park_dirt, coast_sand_01, concrete_floor_02, white_plaster_rough_01.
+  - HDRIs: day = kloofendal_48d_partly_cloudy_puresky, day2 = kloppenheim_06_puresky, golden = qwantani_late_afternoon_puresky, sunset = belfast_sunset_puresky, dusk = qwantani_dusk_2_puresky.
+  - Models: simplified with `npx gltfpack -si <ratio>`. Trees are 1–2M tris, so use ~0.03.
+- **People**: the three.js example Mixamo rigs. Michelle.glb is the mesh (plus a Samba clip). Xbot.glb supplies idle, walk, run, agree and sneak_pose, **retargeted** per bone with `q = targetRest × inverse(sourceRest) × q_source`. Copying the clips raw flips the body. Measure height from the HeadTop_End and LeftToeBase bones. Outfits are recoloured in canvas: yellow trousers → a new colour, skin blended toward a target tone. Raising an arm overhead = `+X` on `LeftArm`/`RightArm`.
+- **Animation library**: GSAP timelines (`gsap.timeline({paused:true})` + `seek(t)` each frame) for camera moves, the kite, the ball and the train. Mixamo clips via `AnimationMixer.setTime`. Birds: Stork.glb morph animation.
+- **Look**: ACES filmic tone mapping, 4× MSAA HalfFloat target, UnrealBloom (strength 0.15–0.4, threshold ≥ 0.75), a soft grade (saturation 1.06–1.12, slight warmth, vignette 0.15–0.2). No dithering, no blur, no contrast crush.
+- **Distance**: put Fuji ~9.5 km away with fog far ≈ 16 km. Closer than that, its huge base flank becomes a pale wall.
+- **Render**: `node v3/render.js stills|full` serves the project over http on port 8765, because ES modules and the importmap don't work from file://. Then run `FRAMES_DIR=v3/frames OUT_NAME=... python3 edit.py`.
+- **Known gaps**: one character mesh for everyone (needs more rigged characters for variety), and town density at a distance.

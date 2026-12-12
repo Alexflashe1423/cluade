@@ -1,3 +1,6 @@
 node_modules/
 frames/
 package-lock.json
+assets/
+v3/frames/
+out/*.mp4
